@@ -1,0 +1,14 @@
+cd "C:\Program Files\mosquitto"
+.\mosquitto.exe -v -p 1884
+
+
+cd C:\ingestion_demo
+py .\mqtt_ingest.py
+
+
+cd "C:\Program Files\mosquitto"
+Get-Content "C:\ingestion_demo\rpm.json"  | mosquitto_pub.exe -h localhost -p 1884 -t engine/rpm   -l
+Get-Content "C:\ingestion_demo\temp.json" | mosquitto_pub.exe -h localhost -p 1884 -t engine/temp  -l
+Get-Content "C:\ingestion_demo\fuel.json" | mosquitto_pub.exe -h localhost -p 1884 -t fuel/level   -l
+
+py C:\ingestion_demo\db_writer.py
